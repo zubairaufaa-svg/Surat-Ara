@@ -1,0 +1,341 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    min-height: 100dvh;
+    background-color: #061524;
+    color: #F6F4EE;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Night ocean sky to horizon */
+.night-ocean-stage {
+  background: linear-gradient(
+    180deg,
+    #040D18 0%,
+    #071A2E 25%,
+    #0D2F4D 47%,
+    #0B2740 52%,
+    #082036 74%,
+    #051424 100%
+  );
+}
+
+/* Moonlight glow & water reflection path */
+.moon-halo {
+  position: fixed;
+  right: 12%;
+  top: 11%;
+  width: 220px;
+  height: 220px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(232, 246, 255, 0.34) 0%,
+    rgba(130, 194, 232, 0.12) 45%,
+    rgba(130, 194, 232, 0) 75%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.moon-disc {
+  position: fixed;
+  right: calc(12% + 74px);
+  top: calc(11% + 74px);
+  width: 72px;
+  height: 72px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 32%,
+    #FFFFFF 0%,
+    #E9F5FC 62%,
+    #C5DFEF 100%
+  );
+  box-shadow: 0 0 28px rgba(215, 240, 255, 0.55);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.moon-path {
+  position: fixed;
+  left: 50%;
+  top: 49%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 36vh;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(210, 238, 255, 0.24) 0%,
+    rgba(120, 186, 224, 0.08) 55%,
+    rgba(120, 186, 224, 0) 80%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Twinkling stars */
+.stars-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.9); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: #F4FAFF;
+  box-shadow: 0 0 6px rgba(225, 244, 255, 0.8);
+  animation: starTwinkle ease-in-out infinite;
+}
+
+/* Layered night waves + sandy shoreline */
+.shore-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50vh;
+  min-height: 270px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+@keyframes nightWaveA {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes nightWaveB {
+  0% { transform: translate3d(-50%, 3px, 0); }
+  50% { transform: translate3d(-25%, -5px, 0); }
+  100% { transform: translate3d(0, 3px, 0); }
+}
+
+@keyframes nightWaveC {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-25%, -7px, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes surfWash {
+  0% { transform: translate3d(-12%, 4px, 0); }
+  50% { transform: translate3d(4%, -5px, 0); }
+  100% { transform: translate3d(-12%, 4px, 0); }
+}
+
+.wave-1 { animation: nightWaveA 30s linear infinite; }
+.wave-2 { animation: nightWaveB 21s ease-in-out infinite; }
+.wave-3 { animation: nightWaveC 15s ease-in-out infinite; }
+.wave-surf { animation: surfWash 9s ease-in-out infinite; }
+
+/* Coastal sand with fine grain texture */
+.beach-sand {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  height: 14%;
+  min-height: 58px;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 45, 58, 0.72) 0%,
+    #3A4A54 28%,
+    #586063 68%,
+    #464D52 100%
+  );
+  border-top-left-radius: 50% 24px;
+  border-top-right-radius: 50% 24px;
+}
+
+.beach-sand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(235, 228, 214, 0.22) 0.7px, transparent 0.7px);
+  background-size: 9px 9px;
+  opacity: 0.65;
+}
+
+/* Gentle night sea-breeze ribbons */
+.breeze-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes breezeSweep {
+  0% {
+    transform: translate3d(-45vw, 6px, 0);
+    opacity: 0;
+  }
+  20% { opacity: 0.62; }
+  75% { opacity: 0.45; }
+  100% {
+    transform: translate3d(115vw, -16px, 0);
+    opacity: 0;
+  }
+}
+
+.wind-ribbon {
+  position: absolute;
+  left: 0;
+  will-change: transform, opacity;
+  animation: breezeSweep linear infinite;
+}
+
+/* 3D Scene & Rig */
+.scene-3d {
+  perspective: 1600px;
+  -webkit-perspective: 1600px;
+}
+
+.rig-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.card-face-front {
+  transform: translateZ(4px);
+  -webkit-transform: translateZ(4px);
+}
+
+.slab-edge {
+  position: absolute;
+  background: linear-gradient(90deg, #B5C6D2 0%, #E4ECF2 50%, #A4B7C4 100%);
+  pointer-events: none;
+}
+
+.slab-right {
+  top: 2px;
+  bottom: 2px;
+  right: -4px;
+  width: 8px;
+  transform: rotateY(90deg);
+}
+
+.slab-left {
+  top: 2px;
+  bottom: 2px;
+  left: -4px;
+  width: 8px;
+  transform: rotateY(-90deg);
+}
+
+.slab-top {
+  left: 2px;
+  right: 2px;
+  top: -4px;
+  height: 8px;
+  transform: rotateX(90deg);
+}
+
+.slab-bottom {
+  left: 2px;
+  right: 2px;
+  bottom: -4px;
+  height: 8px;
+  transform: rotateX(-90deg);
+}
+
+/* Cotton paper texture */
+.cardstock {
+  background-color: #F6F4EE;
+  background-image:
+    radial-gradient(rgba(15, 37, 54, 0.032) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(16, 62, 96, 0.04) 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+/* Long unfolded letter paper with subtle fold creases */
+.letter-sheet {
+  background-color: #F6F4EE;
+  background-image:
+    linear-gradient(180deg, rgba(15, 37, 54, 0.03) 0%, transparent 12px, transparent calc(33% - 1px), rgba(15, 37, 54, 0.055) 33%, rgba(255, 255, 255, 0.35) calc(33% + 2px), transparent calc(33% + 14px), transparent calc(66% - 1px), rgba(15, 37, 54, 0.055) 66%, rgba(255, 255, 255, 0.35) calc(66% + 2px), transparent calc(66% + 14px)),
+    radial-gradient(rgba(15, 37, 54, 0.025) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 14px 14px;
+}
+
+.foil-glare {
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  transition: opacity 0.25s ease;
+}
+
+.letterpress {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.contact-shadow {
+  filter: blur(26px);
+  background: radial-gradient(ellipse at center, rgba(2, 10, 18, 0.78) 0%, rgba(2, 10, 18, 0) 72%);
+  pointer-events: none;
+}
+
+/* Night-ocean 3D wax seal */
+.wax-seal-3d {
+  background: radial-gradient(circle at 35% 30%, #3E8FB8 0%, #175478 58%, #09273B 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(215, 242, 255, 0.35),
+    inset 0 -3px 6px rgba(4, 15, 24, 0.6),
+    0 6px 14px rgba(2, 10, 18, 0.42);
+}
+
+.sea-relief {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.78)) drop-shadow(0 2px 3px rgba(15, 37, 54, 0.14));
+}
+
+.z-layer-1 { transform: translateZ(12px); -webkit-transform: translateZ(12px); }
+.z-layer-2 { transform: translateZ(20px); -webkit-transform: translateZ(20px); }
+
+@keyframes unfoldDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-unfold {
+  animation: unfoldDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-dot, .wave-1, .wave-2, .wave-3, .wave-surf, .wind-ribbon {
+    animation: none;
+  }
+}
