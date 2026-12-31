@@ -8,7 +8,7 @@ export const CARD_CONTENT = {
   frontTitle: 'For You',
   frontSubtitle: 'Sebuah surat kecil di bawah langit malam.',
 
-  sealInitial: 'EL',
+  sealInitial: 'UPA',
 
   to: 'My Honey Bun🍯🐈',
   from: 'Blue🌊',
