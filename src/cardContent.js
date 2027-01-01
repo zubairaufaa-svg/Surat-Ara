@@ -29,4 +29,8 @@ export const CARD_CONTENT = {
     'Love you yah sayangku cinta 🫶.. semoga novelnya bagus, karna aku belum pernah baca. Dan maaf yah klo kata kataku diatas mungkin ada yg kurang tepat atau bikin kamu ga nyaman. Jujur pikiran ku kacau mau ngomong kyk gini lgsg ke kamu pas kita berantem kmrn, mknya kata kataku kmrn agak kurang jelas dan kurang tepat☺️.. Dan semoga kamu mau memafkan dan ngasih aku kesempatan untuk merubah semunya lagi😸',
   ],
   closing: 'PRIA BOGOR,',
+
+  // Halaman 2 (komik + caption penutup)
+  page2Caption: 'Anu.... Gabut hehehe... maaf yah kalo aku keliatan agak lebay, biar asyik aja... ada pemanisnya 🫣',
+  page2Paragraphs: [],
 };
