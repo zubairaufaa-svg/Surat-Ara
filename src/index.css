@@ -549,7 +549,7 @@
 /* Red rubber stamp pressed overlapping the greeting */
 .cat-rubber-stamp {
   mix-blend-mode: multiply;
-  opacity: 0.68;
+  opacity: 0.80;
   transform: rotate(-11deg);
   filter: contrast(1.06) saturate(1.08);
 }

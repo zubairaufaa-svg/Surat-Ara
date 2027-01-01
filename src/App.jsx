@@ -855,7 +855,7 @@ export default function App() {
                     alt="Stempel Kucing Merah"
                     aria-hidden="true"
                     draggable={false}
-                    className="cat-rubber-stamp pointer-events-none select-none absolute left-[78px] sm:left-[108px] -top-5 sm:-top-7 w-28 h-28 sm:w-36 sm:h-36 object-contain z-0"
+                    className="cat-rubber-stamp pointer-events-none select-none absolute left-[78px] sm:left-[108px] -top-5 sm:-top-7 w-28 h-28 sm:w-36 sm:h-36 object-contain z-20"
                   />
 
                   <p className="relative z-10 vintage-ink-crisp font-mono font-medium text-[9px] sm:text-[10px] uppercase tracking-[0.24em] text-[#2F1E12] mb-1.5">
