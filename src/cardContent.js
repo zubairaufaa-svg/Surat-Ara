@@ -5,9 +5,6 @@ export const CARD_CONTENT = {
   edition: 'SPECIAL DISPATCH',
   issueNo: 'NO. 01 / 2026',
 
-  frontTitle: 'For You',
-  frontSubtitle: 'Sebuah surat kecil di bawah langit malam.',
-
   sealInitial: 'B',
 
   to: 'My Honey Bun🍯🐈',
