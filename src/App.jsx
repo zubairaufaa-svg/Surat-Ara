@@ -6,6 +6,8 @@ import waxSealImage from './assets/wax-seal.webp';
 import catStampImage from './assets/cat-stamp.webp';
 import page2ComicImage from './assets/page2-comic.webp';
 import lilySprigImage from './assets/lily-sprig.webp';
+import stampXiaoImage from './assets/stamp-xiao.webp';
+import stampKitsuneImage from './assets/stamp-kitsune.webp';
 
 const STARS = [
   // Delicate pinpoint & medium twinkling stars (warm ivory & cool silver-blue)
@@ -763,6 +765,27 @@ export default function App() {
                     <span className="vintage-ink-crisp font-mono font-medium text-[9px] sm:text-[10px] tracking-[0.2em] text-[#2B1B0F] uppercase">
                       {CARD_CONTENT.issueNo}
                     </span>
+                  </div>
+
+                  {/* Two vintage Indonesian postage stamps glued flat on the upper-left corner */}
+                  <div
+                    aria-hidden="true"
+                    className="envelope-stamps pointer-events-none select-none absolute left-4 top-10 sm:left-6 sm:top-12"
+                  >
+                    <img
+                      src={stampXiaoImage}
+                      alt="Prangko Vintage Xiao Indonesia"
+                      className="env-stamp-item env-stamp-xiao w-[66px] sm:w-[98px] h-auto block"
+                      draggable={false}
+                      loading="eager"
+                    />
+                    <img
+                      src={stampKitsuneImage}
+                      alt="Prangko Vintage Kitsune Indonesia"
+                      className="env-stamp-item env-stamp-kitsune w-[66px] sm:w-[98px] h-auto block"
+                      draggable={false}
+                      loading="eager"
+                    />
                   </div>
 
                   <div className="flex flex-col gap-1.5 z-layer-1 mt-auto">
