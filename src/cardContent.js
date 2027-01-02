@@ -31,6 +31,6 @@ export const CARD_CONTENT = {
   closing: 'PRIA BOGOR,',
 
   // Halaman 2 (komik + caption penutup)
-  page2Caption: 'Anu.... Gabut hehehe... maaf yah kalo aku keliatan agak alay, biar asyik aja... ada pemanisnya 🫣',
+  page2Caption: 'Anu.... Bonus hehehe... Aku ga tau udah masuk ke daerah kamu apa belum, tapi tetep aku kirim tunggu aja... ama kamu ga perlu ganti uang snacknya, karna jujur aku beli pas diskon stngh harga, mknya beli 4 lebih murah, ama snacknya kumakan sendiri jga... Dan ga perlu ganti ongkos ongkirnya, karna aku kirimnya gratis, tpi yah agak lama datangnya, karena make yg hemat cargo... Semoga PC nya beruntung😉',
   page2Paragraphs: [],
 };
